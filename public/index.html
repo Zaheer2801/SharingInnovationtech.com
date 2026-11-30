@@ -48,9 +48,9 @@ body{margin:0}a{text-decoration:none;color:inherit}button{font-family:inherit}
   (function(){
     var nav=performance.getEntriesByType('navigation')[0];
     var isReload=!!(nav && nav.type==='reload');
-    var seen=false; try{seen=sessionStorage.getItem('introSeen')==='1';}catch(e){}
+    var seen=false; try{seen=localStorage.getItem('introSeen')==='1';}catch(e){}
     if(seen && !isReload){var i=document.getElementById('intro'); if(i) i.style.display='none';}
-    try{sessionStorage.setItem('introSeen','1');}catch(e){}
+    try{localStorage.setItem('introSeen','1');}catch(e){}
   })();
   </script>
 
