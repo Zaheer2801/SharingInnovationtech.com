@@ -16,8 +16,8 @@ body{animation:pageIn .5s ease both}
 body.leaving{opacity:0;transition:opacity .25s ease}
 section.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 section.reveal.in{opacity:1;transform:none}
-a[style*="border-radius:999px"]{transition:transform .25s ease,box-shadow .35s ease,background .35s ease}
-a[style*="border-radius:999px"]:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(179,231,24,0.75);background:rgba(255,255,255,0.16) !important;backdrop-filter:blur(8px);border-color:#B3E718 !important}
+.glow-btn{transition:transform .25s ease,box-shadow .35s ease,background .35s ease,border-color .35s ease}
+.glow-btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(179,231,24,0.75);background:rgba(255,255,255,0.16) !important;backdrop-filter:blur(8px);border-color:#B3E718 !important}
 div[style*="background:#FFFFFF"]{transition:transform .35s ease,box-shadow .35s ease}
 div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,48,42,0.12)}
 @media (prefers-reduced-motion:reduce){body,section.reveal,a,div{animation:none !important;transition:none !important}section.reveal{opacity:1;transform:none}}
@@ -31,7 +31,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
     <a href="index.html"><img src="assets/logo.png" alt="Sharing Innovations Tech LLC" style="height:56px;width:auto"></a>
     <div style="display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500">
       <a href="companies.html">Hire</a><a href="consultants.html">Consultants</a><a href="courses.html">Learn</a><a href="custom-apps.html">Build</a>
-      <a href="contact.html" style="background:#15302A;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:600">Contact</a>
+      <a class="glow-btn" href="contact.html" style="background:#15302A;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:600">Contact</a>
     </div>
   </nav>
 
@@ -54,7 +54,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
     <aside style="position:sticky;top:24px;background:#FFFFFF;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px">
       <span style="font-size:18px;font-weight:800">Job summary</span>
       <div><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #E1E6E0;font-size:15px"><span style="color:#3F5A52">Level</span><b style="text-align:right">Entry level</b></div><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #E1E6E0;font-size:15px"><span style="color:#3F5A52">Job type</span><b style="text-align:right">Full-time</b></div><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #E1E6E0;font-size:15px"><span style="color:#3F5A52">Location</span><b style="text-align:right">Orlando, FL, United States</b></div><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #E1E6E0;font-size:15px"><span style="color:#3F5A52">Experience</span><b style="text-align:right">0 to 1 years</b></div><div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #E1E6E0;font-size:15px"><span style="color:#3F5A52">Sponsorship</span><b style="text-align:right">No sponsorship</b></div></div>
-      <a href="contact.html" style="background:#B3E718;color:#15302A;padding:16px 26px;border-radius:999px;font-weight:700;text-align:center">Apply for this role</a>
+      <a class="glow-btn" href="contact.html" style="background:#B3E718;color:#15302A;padding:16px 26px;border-radius:999px;font-weight:700;text-align:center">Apply for this role</a>
       <a href="careers.html#roles" style="text-align:center;font-size:15px;font-weight:600;color:#15302A">Back to all open roles</a>
     </aside>
   </section>
