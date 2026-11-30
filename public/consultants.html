@@ -16,8 +16,9 @@ body{animation:pageIn .5s ease both}
 body.leaving{opacity:0;transition:opacity .25s ease}
 section.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 section.reveal.in{opacity:1;transform:none}
-.glow-btn{transition:transform .25s ease,box-shadow .35s ease,background .35s ease,border-color .35s ease}
-.glow-btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(179,231,24,0.75);background:rgba(255,255,255,0.16) !important;backdrop-filter:blur(8px);border-color:#B3E718 !important}
+.glow-btn{cursor:pointer;transition:transform .2s ease,box-shadow .3s ease,filter .3s ease}
+.glow-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(21,48,42,0.25),0 0 26px rgba(179,231,24,0.55);filter:brightness(1.06)}
+.glow-btn:active{transform:translateY(0) scale(0.98);box-shadow:0 4px 12px rgba(21,48,42,0.2)}
 div[style*="background:#FFFFFF"]{transition:transform .35s ease,box-shadow .35s ease}
 div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,48,42,0.12)}
 @media (prefers-reduced-motion:reduce){body,section.reveal,a,div{animation:none !important;transition:none !important}section.reveal{opacity:1;transform:none}}
