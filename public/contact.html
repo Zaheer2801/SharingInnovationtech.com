@@ -10,6 +10,18 @@
 <style>@media (max-width:900px){div[style*="grid-template-columns"]{grid-template-columns:1fr !important}section{padding-left:24px !important;padding-right:24px !important;margin-left:0 !important;margin-right:0 !important}h1{font-size:40px !important}footer{padding-left:24px !important;padding-right:24px !important}}body{margin:0}a{text-decoration:none;color:inherit}</style>
 
 <style>@media (max-width:900px){nav{flex-wrap:wrap !important;padding:14px 20px !important;row-gap:12px !important}nav>a img{height:40px !important}nav>div{flex-wrap:wrap !important;gap:10px 18px !important;font-size:14px !important;justify-content:flex-end !important}div[style*="margin:0 64px"]{margin-left:20px !important;margin-right:20px !important}}</style>
+<style>
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+body{animation:pageIn .5s ease both}
+body.leaving{opacity:0;transition:opacity .25s ease}
+section.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+section.reveal.in{opacity:1;transform:none}
+a[style*="border-radius:999px"]{transition:transform .25s ease,box-shadow .35s ease,background .35s ease}
+a[style*="border-radius:999px"]:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(179,231,24,0.45)}
+div[style*="background:#FFFFFF"]{transition:transform .35s ease,box-shadow .35s ease}
+div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,48,42,0.12)}
+@media (prefers-reduced-motion:reduce){body,section.reveal,a,div{animation:none !important;transition:none !important}section.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
@@ -49,5 +61,26 @@
   </footer>
 </div>
 
+<script>
+(function(){
+  var secs=document.querySelectorAll('section');
+  secs.forEach(function(s){s.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:0.12});
+    secs.forEach(function(s){io.observe(s);});
+  } else { secs.forEach(function(s){s.classList.add('in');}); }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[href]');
+    if(!a || a.target || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    var href=a.getAttribute('href');
+    if(!href || href.charAt(0)==='#' || /^(https?:|mailto:|tel:)/.test(href)) return;
+    ev.preventDefault();
+    document.body.classList.add('leaving');
+    setTimeout(function(){ window.location.href=href; },250);
+  });
+})();
+</script>
 </body>
 </html>
