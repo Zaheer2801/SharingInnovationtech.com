@@ -42,6 +42,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
 @media (prefers-reduced-motion:reduce){body,section.reveal,a,div{animation:none !important;transition:none !important}section.reveal{opacity:1;transform:none}}
 </style>
 <style>nav a:not(.glow-btn){transition:color .2s ease,text-shadow .3s ease}nav a:not(.glow-btn):hover{color:#B3E718;text-shadow:0 0 12px rgba(179,231,24,0.6)}</style>
+<style>.svc-menu{position:relative;display:inline-block}.svc-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;font-size:15px;font-weight:500}.svc-panel{display:none;position:absolute;top:100%;right:0;min-width:300px;padding:12px 10px 10px;background:#FFFFFF;color:#15302A;border-radius:16px;box-shadow:0 18px 40px rgba(21,48,42,0.18);z-index:20}.svc-menu:hover .svc-panel,.svc-menu:focus-within .svc-panel{display:block}.svc-panel a{display:block;padding:12px 14px;border-radius:12px;color:#15302A;transition:background .2s ease}.svc-panel a:hover{background:#F5F6F2}.svc-panel b{display:block;font-size:15px;font-weight:700}.svc-panel span{display:block;font-size:13px;color:#3F5A52;margin-top:2px}</style>
 </head>
 <body style="background:#15302A">
 
@@ -71,7 +72,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
   <nav style="position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:24px 64px;background:transparent">
     <a href="index.html" style="display:inline-flex"><img src="assets/logo-header-light.png" alt="Sharing Innovations Tech LLC" style="height:64px;width:auto;display:block"></a>
     <div style="display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500;color:#FFFFFF">
-      <a href="companies.html" style="color:#FFFFFF">Hire</a><a href="consultants.html" style="color:#FFFFFF">Consultants</a><a href="courses.html" style="color:#FFFFFF">Learn</a><a href="custom-apps.html" style="color:#FFFFFF">Build</a>
+      <div class="svc-menu"><button type="button" class="svc-btn" aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">&#9662;</span></button><div class="svc-panel"><a href="companies.html"><b>Hire</b><span>Consultants matched to your role</span></a><a href="consultants.html"><b>Consultants</b><span>C2C work that fits your skills</span></a><a href="courses.html"><b>Learn</b><span>Courses and career guidance</span></a><a href="custom-apps.html"><b>Build</b><span>Custom apps for small businesses</span></a></div></div>
       <a class="glow-btn glass-btn" href="contact.html" style="background:#15302A;color:#FFFFFF;padding:14px 26px;border-radius:999px;font-weight:700;border:1px solid #FFFFFF">Contact</a>
     </div>
   </nav>

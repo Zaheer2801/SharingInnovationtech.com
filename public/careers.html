@@ -62,6 +62,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
 @media (prefers-reduced-motion:reduce){body,section.reveal,a,div{animation:none !important;transition:none !important}section.reveal{opacity:1;transform:none}}
 </style>
 <style>nav a:not(.glow-btn){transition:color .2s ease,text-shadow .3s ease}nav a:not(.glow-btn):hover{color:#B3E718;text-shadow:0 0 12px rgba(179,231,24,0.6)}</style>
+<style>.svc-menu{position:relative;display:inline-block}.svc-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;font-size:15px;font-weight:500}.svc-panel{display:none;position:absolute;top:100%;right:0;min-width:300px;padding:12px 10px 10px;background:#FFFFFF;color:#15302A;border-radius:16px;box-shadow:0 18px 40px rgba(21,48,42,0.18);z-index:20}.svc-menu:hover .svc-panel,.svc-menu:focus-within .svc-panel{display:block}.svc-panel a{display:block;padding:12px 14px;border-radius:12px;color:#15302A;transition:background .2s ease}.svc-panel a:hover{background:#F5F6F2}.svc-panel b{display:block;font-size:15px;font-weight:700}.svc-panel span{display:block;font-size:13px;color:#3F5A52;margin-top:2px}</style>
 </head>
 <body>
 
@@ -70,7 +71,7 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
   <nav style="display:flex;align-items:center;justify-content:space-between;padding:20px 64px;background:#FFFFFF;border-bottom:1px solid #E1E6E0">
     <a href="index.html"><img src="assets/logo.png" alt="Sharing Innovations Tech LLC" style="height:56px;width:auto"></a>
     <div style="display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500">
-      <a href="companies.html">Hire</a><a href="consultants.html">Consultants</a><a href="courses.html">Learn</a><a href="custom-apps.html">Build</a>
+      <div class="svc-menu"><button type="button" class="svc-btn" aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">&#9662;</span></button><div class="svc-panel"><a href="companies.html"><b>Hire</b><span>Consultants matched to your role</span></a><a href="consultants.html"><b>Consultants</b><span>C2C work that fits your skills</span></a><a href="courses.html"><b>Learn</b><span>Courses and career guidance</span></a><a href="custom-apps.html"><b>Build</b><span>Custom apps for small businesses</span></a></div></div>
       <a class="glow-btn" href="contact.html" style="background:#15302A;color:#FFFFFF;padding:12px 22px;border-radius:999px;font-weight:600">Contact</a>
     </div>
   </nav>
