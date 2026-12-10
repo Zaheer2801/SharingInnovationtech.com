@@ -67,6 +67,15 @@ section#industries > div, section[style*="repeat(3,1fr)"] { gap:28px !important;
   section#tech > div[style*="repeat(3,1fr)"] { grid-template-columns:1fr !important; }
 }
 </style>
+<style>
+#fx-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#B3E718;z-index:200;box-shadow:0 0 12px rgba(179,231,24,0.7)}
+.fx-child{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.fx-child.in{opacity:1;transform:none}
+.fx-lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.fx-lift:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(21,48,42,0.16),0 0 0 1px rgba(179,231,24,0.5)}
+.fx-hero{will-change:transform}
+@media (prefers-reduced-motion:reduce){.fx-child{opacity:1;transform:none;transition:none}.fx-lift:hover{transform:none}#fx-progress{display:none}}
+</style>
 </head>
 <body style="background:#15302A">
 
@@ -230,6 +239,32 @@ section#industries > div, section[style*="repeat(3,1fr)"] { gap:28px !important;
     document.body.classList.add('leaving');
     setTimeout(function(){ window.location.href=href; },250);
   });
+})();
+</script>
+<div id="fx-progress"></div>
+<script>
+(function(){
+  var bar=document.getElementById('fx-progress');
+  var hero=document.querySelector('header, .hero, section:first-of-type, div[style*="min-height"]');
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar) bar.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    var y=window.scrollY;
+    if(hero && y<900){ hero.style.transform='translateY('+(y*0.18)+'px)'; }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  // stagger children of each section's grids and rows
+  var groups=document.querySelectorAll('section#services, section#industries, section#tech, section#products, section[style*="margin:96px 64px 0"]');
+  groups.forEach(function(sec){
+    var kids=[];
+    sec.querySelectorAll('div[style*="grid-template-columns"] > *, div[style*="flex-wrap"] > span').forEach(function(k){kids.push(k);});
+    kids.forEach(function(k,i){ k.classList.add('fx-child'); k.style.transitionDelay=(i%6)*90+'ms'; });
+    sec.querySelectorAll('div[style*="grid-template-columns"] > div, div[style*="border-radius:16px"], div[style*="border-radius:20px"]').forEach(function(c){ c.classList.add('fx-lift'); });
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.15});
+  document.querySelectorAll('.fx-child').forEach(function(c){ io.observe(c); });
 })();
 </script>
 </body>
