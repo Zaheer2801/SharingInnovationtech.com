@@ -46,6 +46,27 @@ div[style*="background:#FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 1
 <style>nav .svc-panel{background:#15302A;border:1px solid rgba(255,255,255,0.12);box-shadow:0 20px 44px rgba(21,48,42,0.35);min-width:300px;padding:10px}nav .svc-panel a{color:#FFFFFF;text-shadow:none;padding:14px 16px;border-radius:12px}nav .svc-panel a:hover{background:rgba(179,231,24,0.14);color:#B3E718;text-shadow:none}nav .svc-panel span{color:#C9D3CC}nav .svc-btn{font-weight:600;display:inline-flex;align-items:center;gap:6px}nav .svc-btn span{font-size:12px;transition:transform .25s ease;display:inline-block}nav .svc-menu:hover .svc-btn span,nav .svc-menu:focus-within .svc-btn span{transform:rotate(180deg)}</style>
 <style>@media (max-width:900px){#tech{margin:72px 20px 0 !important;padding:48px 24px !important}#tech>div{grid-template-columns:1fr !important}}</style>
 <style>@media (max-width:900px){#products{grid-template-columns:1fr !important;margin:72px 20px 0 !important;padding:32px 24px !important}}</style>
+<style>
+/* consistent section system: one column width, one rhythm */
+main, body > div { }
+section[style*="margin:96px 64px 0"], section#services, section#industries, section#tech, section#products {
+  margin:88px auto 0 !important; max-width:1240px; width:calc(100% - 128px);
+}
+section[style*="margin:96px 64px 0"] > p:first-child, section#tech > p:first-child, section#industries > p:first-child, section#services > p:first-child {
+  letter-spacing:0.14em;
+}
+section[style*="margin:96px 64px 0"] h2, section#tech h2, section#industries h2, section#services h2 {
+  font-size:40px !important; line-height:1.12 !important; margin-bottom:28px !important;
+}
+section#tech > div[style*="repeat(5,1fr)"] { grid-template-columns:repeat(3,1fr) !important; gap:28px 24px !important; }
+section#industries > div, section[style*="repeat(3,1fr)"] { gap:28px !important; }
+@media (max-width:900px){
+  section[style*="margin:96px 64px 0"], section#services, section#industries, section#tech, section#products {
+    width:calc(100% - 40px); margin:72px auto 0 !important; padding:40px 24px !important;
+  }
+  section#tech > div[style*="repeat(3,1fr)"] { grid-template-columns:1fr !important; }
+}
+</style>
 </head>
 <body style="background:#15302A">
 
