@@ -256,20 +256,84 @@ section#industries.ind-wrap{max-width:1240px;margin:96px auto 0;width:calc(100% 
 @media (max-width:620px){section#industries.ind-wrap{width:calc(100% - 40px);margin:72px auto 0}.ind-h2{font-size:32px}.ind-grid{grid-template-columns:repeat(2,1fr)}.ind-box svg{width:34px!important;height:34px!important}}
 </style>
 
-  <section style="background:#FFFFFF;border:1px solid #E1E6E0;margin:96px 64px 0;border-radius:28px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
-    <div style="max-width:620px">
-      <h2 style="margin:0 0 12px;font-size:36px;line-height:1.15;font-weight:800;color:#15302A">Book a call</h2>
-      <p style="margin:0;font-size:17px;line-height:1.6;color:#3F5A52">Tell us what you need, and we will reply to set up a time. Email us at <a href="mailto:admin@sharingitech.com" style="color:#15302A;font-weight:700">admin@sharingitech.com</a>.</p>
+  
+
+    <section id="contact" class="ct-wrap">
+    <div class="ct-grid">
+      <div class="ct-info">
+        <p class="ct-eyebrow">Get in touch</p>
+        <h2 class="ct-h2">Let's talk about your next project.</h2>
+        <p class="ct-intro">Tell us what you need and we will reply to set up a time to talk.</p>
+        <div class="ct-tabs" role="tablist">
+          <button type="button" class="ct-tab is-active" data-city="Winter+Garden,+FL" role="tab">Winter Garden, FL</button>
+          <button type="button" class="ct-tab" data-city="Frisco,+TX" role="tab">Frisco, TX</button>
+        </div>
+        <div class="ct-map"><iframe id="ct-map" title="Office location map" src="https://www.google.com/maps?q=Winter+Garden,+FL&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <ul class="ct-details">
+          <li><span>Email</span><a href="mailto:admin@sharingitech.com">admin@sharingitech.com</a></li>
+          <li><span>Offices</span>Winter Garden, FL · Frisco, TX</li>
+        </ul>
+      </div>
+      <form class="ct-form" name="contact-home" method="POST" action="thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" enctype="multipart/form-data">
+        <input type="hidden" name="form-name" value="contact-home">
+        <p style="display:none"><label>Leave this empty: <input name="bot-field"></label></p>
+        <h3 class="ct-form-h">Send us a message</h3>
+        <div class="ct-row">
+          <label>Name<input type="text" name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+        </div>
+        <div class="ct-row">
+          <label>Company<input type="text" name="company"></label>
+          <label>I am a<select name="role"><option>Company hiring</option><option>Consultant</option><option>Student or career changer</option><option>Small business</option><option>Other</option></select></label>
+        </div>
+        <label>How can we help?<textarea name="message" rows="5"></textarea></label>
+        <button class="ct-submit glow-btn" type="submit">Send message</button>
+      </form>
     </div>
-    <a class="glow-btn" href="mailto:admin@sharingitech.com" style="background:#15302A;color:#FFFFFF;padding:16px 28px;border-radius:999px;font-weight:700;text-decoration:none">Email us to book</a>
   </section>
 
-    <footer style="background:#FFFFFF;padding:48px 64px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:14px;color:#3F5A52;border-top:1px solid #E1E6E0">
-    <div style="display:flex;flex-direction:column;gap:10px"><img src="assets/logo.png" alt="Sharing Innovations Tech" style="height:44px;width:auto;align-self:flex-start"><span>Winter Garden, FL · Frisco, TX</span></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#15302A">Services</span><a href="services.html">All services</a><a href="custom-apps.html">Custom apps</a></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#15302A">Company</span><a href="about.html">About</a><a href="careers.html">Careers</a></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;color:#15302A">Get in touch</span><a href="contact.html">Contact</a><a href="mailto:admin@sharingitech.com">admin@sharingitech.com</a></div>
-  </footer>
+  <footer class="ft-wrap">
+    <div class="ft-grid">
+      <div>
+        <img src="assets/logo-white.png" alt="Sharing Innovations Tech" class="ft-logo">
+        <p class="ft-copy">Software and AI for growing businesses, with talent placement and training.</p>
+      </div>
+      <div><p class="ft-h">Services</p><a href="services.html">All services</a><a href="custom-apps.html">Custom apps</a><a href="qilbo.html">Qilbo</a><a href="courses.html">Learn</a></div>
+      <div><p class="ft-h">Company</p><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+      <div><p class="ft-h">Get in touch</p><a href="mailto:admin@sharingitech.com">admin@sharingitech.com</a><span>Winter Garden, FL</span><span>Frisco, TX</span></div>
+    </div>
+    <div class="ft-bottom">© 2026 Sharing Innovations Tech LLC. All rights reserved.</div>
+  </footer><style>
+section#contact.ct-wrap{max-width:1240px;margin:96px auto 0;width:calc(100% - 128px);padding:0;color:#15302A}
+.ct-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.ct-eyebrow{margin:0;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5A52;font-weight:700}
+.ct-h2{margin:14px 0 14px;font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-0.02em}
+.ct-intro{margin:0 0 24px;font-size:17px;line-height:1.6;color:#3F5A52}
+.ct-tabs{display:flex;gap:10px;margin-bottom:16px}
+.ct-tab{flex:1;background:#FFFFFF;border:1px solid #E1E6E0;border-radius:999px;padding:12px 16px;font:inherit;font-size:14px;font-weight:700;color:#3F5A52;cursor:pointer;transition:background .3s ease,color .3s ease}
+.ct-tab.is-active,.ct-tab:hover{background:#15302A;color:#FFFFFF;border-color:#15302A}
+.ct-map{border-radius:20px;overflow:hidden;border:1px solid #E1E6E0;height:300px;margin-bottom:20px}
+.ct-map iframe{width:100%;height:100%;border:0;display:block}
+.ct-details{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#15302A}
+.ct-details li{display:flex;gap:14px}
+.ct-details span{width:70px;color:#3F5A52;font-weight:600}
+.ct-form{background:#FFFFFF;border:1px solid #E1E6E0;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.ct-form-h{margin:0 0 4px;font-size:22px;font-weight:800}
+.ct-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#3F5A52}
+.ct-form input,.ct-form select,.ct-form textarea{border:1px solid #C9D3CC;border-radius:12px;padding:12px;font:inherit;font-size:15px;font-weight:400;color:#15302A;background:#FFFFFF}
+.ct-form input:focus,.ct-form select:focus,.ct-form textarea:focus{outline:none;border-color:#15302A}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-submit{background:#B3E718;color:#15302A;border:none;border-radius:999px;padding:16px 28px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;align-self:flex-start}
+.ft-wrap{background:#15302A;color:#C9D3CC;margin-top:96px;padding:64px 64px 28px;font-size:14px}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;max-width:1240px;margin:0 auto}
+.ft-logo{height:52px;width:auto;display:block;margin-bottom:16px}
+.ft-copy{margin:0;line-height:1.6;color:#C9D3CC}
+.ft-h{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#B3E718}
+.ft-wrap a,.ft-wrap span{display:block;color:#C9D3CC;text-decoration:none;margin-bottom:10px;transition:color .2s ease}
+.ft-wrap a:hover{color:#FFFFFF}
+.ft-bottom{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,0.12);font-size:13px;color:rgba(201,211,204,0.7)}
+@media (max-width:900px){section#contact.ct-wrap{width:calc(100% - 40px);margin:72px auto 0}.ct-grid{grid-template-columns:1fr}.ct-h2{font-size:32px}.ct-row{grid-template-columns:1fr}.ft-wrap{padding:48px 24px 24px}.ft-grid{grid-template-columns:1fr 1fr}}
+</style>
 </div>
 
 <script>
@@ -349,6 +413,18 @@ section#industries.ind-wrap{max-width:1240px;margin:96px auto 0;width:calc(100% 
       t.classList.add('tc-returning');
       t.style.transform='';
       returnTimer=setTimeout(function(){ t.classList.remove('tc-returning'); }, 700);
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var frame=document.getElementById('ct-map');
+  document.querySelectorAll('.ct-tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.ct-tab').forEach(function(x){x.classList.remove('is-active')});
+      t.classList.add('is-active');
+      frame.src='https://www.google.com/maps?q='+t.getAttribute('data-city')+'&z=11&output=embed';
     });
   });
 })();
